@@ -1,10 +1,12 @@
 
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useConfig } from '../contexts/ConfigContext'
 import { Search, Menu, ChevronDown } from 'lucide-react'
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const config = useConfig()
 
   const categories = [
     'Products',
@@ -21,9 +23,9 @@ export default function Navbar() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between py-4">
           <div className="flex items-center space-x-8">
-            <a href="/" className="text-2xl font-bold text-primary">
-              ThomasNet
-            </a>
+            <Link to="/" className="text-2xl font-bold text-primary">
+              {config?.siteIdentity?.name || 'ThomasNet'}
+            </Link>
             <div className="hidden md:flex space-x-6">
               {categories.map((category) => (
                 <div key={category} className="group relative">

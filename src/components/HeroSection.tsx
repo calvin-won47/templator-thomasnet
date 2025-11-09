@@ -1,10 +1,15 @@
 
+import { useConfig } from '../contexts/ConfigContext'
+
 export default function HeroSection() {
+  const config = useConfig()
+  const title = config?.slogan || 'Find the Right Industrial Suppliers'
+  const desc = (config?.hero && config.hero.description) || 'Source products from thousands of industrial manufacturers'
   return (
     <section className="bg-primary text-white py-16">
       <div className="container mx-auto px-4 text-center">
-        <h1 className="text-4xl font-bold mb-6">Find the Right Industrial Suppliers</h1>
-        <p className="text-xl mb-8">Source products from thousands of industrial manufacturers</p>
+        <h1 className="text-4xl font-bold mb-6">{title}</h1>
+        <p className="text-xl mb-8">{desc}</p>
         <div className="max-w-2xl mx-auto relative">
           <input
             type="text"

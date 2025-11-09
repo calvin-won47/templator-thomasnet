@@ -2,21 +2,55 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-58TDPTJ3');
-    </script>
-    <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ThomasNet Clone</title>
+    <title>正在加载...</title>
+    <script>
+      // 在 React 启动前同步加载配置，避免闪烁
+      window.APP_CONFIG = {
+        siteIdentity: { name: "加载失败", logoUrl: "" },
+        apiEndpoints: { strapi_url: "", strapi_site_slug: "error" },
+        slogan: "",
+        hero: { description: "" },
+        seo: { title: "正在加载...", description: "" },
+        seo_keyword: []
+      };
+
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '/config.json', false); // 同步请求，阻塞后续脚本
+        xhr.send(null);
+        if (xhr.status === 200) {
+          var conf = JSON.parse(xhr.responseText);
+          window.APP_CONFIG = conf;
+          var title = (conf.seo && conf.seo.title) || (conf.siteIdentity && conf.siteIdentity.name) || '正在加载...';
+          document.title = title;
+        } else {
+          console.warn('无法加载外部 config.json，将使用默认配置。');
+        }
+      } catch (error) {
+        console.error('加载 config.json 时出错:', error);
+      }
+    </script>
+    <!-- Google Tag Manager (dynamic from config) -->
+    <script>
+      (function() {
+        var gtmId = (window.APP_CONFIG && window.APP_CONFIG.gtm_id) || ''
+        if (gtmId) {
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer', gtmId);
+        } else {
+          console.warn('GTM ID missing in config.json; skipping GTM script injection.')
+        }
+      })()
+    </script>
+    <!-- End Google Tag Manager -->
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager (noscript - uses default ID, cannot be dynamic when JS disabled) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58TDPTJ3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>

@@ -1,8 +1,27 @@
-export const API_URL = 'https://2amcreations.com'
-export const SITE_SLUG = 'xmyxyswkj'
+// Read Strapi base URL and site slug from window.APP_CONFIG
+declare global {
+  interface Window {
+    APP_CONFIG: any
+  }
+}
+
+const DEFAULT_API_URL = 'https://2amcreations.com'
+const DEFAULT_SITE_SLUG = 'xmyxyswkj'
+
+function getApiBase(): string {
+  const base = window.APP_CONFIG?.apiEndpoints?.strapi_url || DEFAULT_API_URL
+  // remove trailing slash
+  return String(base).replace(/\/+$/g, '')
+}
+
+function getSiteSlug(): string {
+  return window.APP_CONFIG?.apiEndpoints?.strapi_site_slug || DEFAULT_SITE_SLUG
+}
 
 export function buildUrl(path: string): string {
-  return `${API_URL}${path}`
+  const base = getApiBase()
+  const p = path.startsWith('/') ? path : `/${path}`
+  return `${base}${p}`
 }
 
 function normalizeImage(media: any): string | null {
@@ -29,7 +48,7 @@ export interface BlogPostListItem {
 }
 
 export async function fetchBlogPosts(): Promise<BlogPostListItem[]> {
-  const query = `/api/blog-posts?populate=coverImage&filters[site][slug][$eq]=${SITE_SLUG}&sort=createdAt:desc`
+  const query = `/api/blog-posts?populate=coverImage&filters[site][slug][$eq]=${getSiteSlug()}&sort=createdAt:desc`
   const res = await fetch(buildUrl(query))
   if (!res.ok) throw new Error('Failed to fetch blog posts')
   const json = await res.json()
@@ -53,7 +72,7 @@ export interface BlogDetail {
 }
 
 export async function fetchBlogBySlug(slug: string): Promise<BlogDetail | null> {
-  const query = `/api/blog-posts?populate=*&filters[slug][$eq]=${slug}&filters[site][slug][$eq]=${SITE_SLUG}`
+  const query = `/api/blog-posts?populate=*&filters[slug][$eq]=${slug}&filters[site][slug][$eq]=${getSiteSlug()}`
   const res = await fetch(buildUrl(query))
   if (!res.ok) throw new Error('Failed to fetch blog detail')
   const json = await res.json()

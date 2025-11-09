@@ -1,5 +1,9 @@
 
+import { useConfig } from '../contexts/ConfigContext'
+
 export default function Footer() {
+  const config = useConfig()
+  const siteName = config?.siteIdentity?.name || 'Thomas Publishing Company'
   return (
     <footer className="bg-secondary text-white py-12">
       <div className="container mx-auto px-4">
@@ -38,7 +42,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-          <p>© {new Date().getFullYear()} Thomas Publishing Company. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} {siteName}. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

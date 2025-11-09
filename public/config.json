@@ -1,0 +1,20 @@
+{
+  "siteIdentity": {
+    "name": "默认站点名称1",
+    "logoUrl": "/default-logo.png"
+  },
+  "slogan": "默认站点标语",
+  "hero": {
+    "description": "默认首页描述"
+  },
+  "seo": {
+    "title": "默认站点名称",
+    "description": "默认 SEO 描述"
+  },
+  "seo_keyword": ["工业", "供应商", "产品"],
+  "apiEndpoints": {
+    "strapi_url": "https://2amcreations.com",
+    "strapi_site_slug": "xmyxyswkj"
+  },
+  "gtm_id": "GTM-58TDPTJ3"
+}
