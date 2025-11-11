@@ -1,6 +1,9 @@
 
+import { useConfig } from '../contexts/ConfigContext'
+
 export default function CategorySection() {
-  const categories = [
+  const config = useConfig()
+  const categories = (config?.homeCategories?.items as any[]) || [
     {
       name: 'Fasteners',
       image: 'https://picsum.photos/300/200?random=1',
@@ -26,7 +29,7 @@ export default function CategorySection() {
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-8 text-center">Browse Popular Categories</h2>
+        <h2 className="text-3xl font-bold mb-8 text-center">{config?.sections?.browsePopularCategories?.title || 'Browse Popular Categories'}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((category) => (
             <div key={category.name} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">

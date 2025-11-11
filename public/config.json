@@ -16,5 +16,32 @@
     "strapi_url": "https://2amcreations.com",
     "strapi_site_slug": "xmyxyswkj"
   },
-  "gtm_id": "GTM-58TDPTJ3"
+  "gtm_id": "GTM-58TDPTJ3",
+  "sections": {
+    "browsePopularCategories": { "title": "Browse Popular Categories" },
+    "featuredSuppliers": { "title": "Featured Suppliers" },
+    "resources": { "title": "Resources" }
+  },
+  "homeCategories": {
+    "items": [
+      { "name": "Fasteners", "image": "https://picsum.photos/300/200?random=1", "count": "12,345" },
+      { "name": "Bearings", "image": "https://picsum.photos/300/200?random=2", "count": "8,765" },
+      { "name": "Electrical", "image": "https://picsum.photos/300/200?random=3", "count": "15,432" },
+      { "name": "Plastics", "image": "https://picsum.photos/300/200?random=4", "count": "9,876" }
+    ]
+  },
+  "featuredSuppliers": {
+    "items": [
+      { "name": "ABC Manufacturing", "location": "Chicago, IL", "description": "Specializing in precision machining and fabrication", "logo": "https://picsum.photos/100/100?random=5" },
+      { "name": "XYZ Industrial", "location": "Houston, TX", "description": "Leading supplier of industrial components", "logo": "https://picsum.photos/100/100?random=6" },
+      { "name": "Global Parts Co.", "location": "New York, NY", "description": "Worldwide distributor of mechanical parts", "logo": "https://picsum.photos/100/100?random=7" }
+    ]
+  },
+  "resources": {
+    "items": [
+      { "title": "Industry Trends Report", "description": "Latest insights on manufacturing trends", "image": "https://picsum.photos/300/200?random=8" },
+      { "title": "Supplier Selection Guide", "description": "How to choose the right industrial supplier", "image": "https://picsum.photos/300/200?random=9" },
+      { "title": "CAD Model Library", "description": "Thousands of free CAD models for engineers", "image": "https://picsum.photos/300/200?random=10" }
+    ]
+  }
 }

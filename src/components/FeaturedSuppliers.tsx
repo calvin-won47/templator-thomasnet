@@ -1,6 +1,9 @@
 
+import { useConfig } from '../contexts/ConfigContext'
+
 export default function FeaturedSuppliers() {
-  const suppliers = [
+  const config = useConfig()
+  const suppliers = (config?.featuredSuppliers?.items as any[]) || [
     {
       name: 'ABC Manufacturing',
       location: 'Chicago, IL',
@@ -24,7 +27,7 @@ export default function FeaturedSuppliers() {
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-8 text-center">Featured Suppliers</h2>
+        <h2 className="text-3xl font-bold mb-8 text-center">{config?.sections?.featuredSuppliers?.title || 'Featured Suppliers'}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {suppliers.map((supplier) => (
             <div key={supplier.name} className="bg-white p-6 rounded-lg shadow-md">
