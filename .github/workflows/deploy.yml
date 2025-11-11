@@ -57,12 +57,12 @@ jobs:
       matrix:
         site_path:
           # 运行 'create_site.py' 后，您需要来这里添加新站点的路径
-          - /www/wwwroot/xmyxyswkj.com
-          - /www/wwwroot/ganyurencai.com
-          - /www/wwwroot/hnjkfs.com
-          - /www/wwwroot/tjzhangtingmy.com
-          - /www/wwwroot/kmbhxfzx.com
-          # - /www/wwwroot/client-c.com
+          - /www/wwwroot/cifoxa.com
+          - /www/wwwroot/xevima.com
+          - /www/wwwroot/ulexva.com
+          - /www/wwwroot/tivima.com
+          - /www/wwwroot/qevixa.com
+
           #... 您可以在这里列出100个
 
     steps:
